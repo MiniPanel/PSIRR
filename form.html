@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>PSIR Escalation Form</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: pink;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+form {
+  width: 90%;
+  max-width: 700px;
+  margin: auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+textarea {
+  min-height: 80px;
+}
+
+.button-62 {
+  background: linear-gradient(to bottom right, #EF4765, #FF9A5A);
+  border: 0;
+  border-radius: 12px;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: block;
+  margin: 0 auto;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 2.5;
+  padding: 0 1rem;
+  text-align: center;
+  transition: box-shadow 0.2s ease-in-out;
+  width: 90%;
+  max-width: 320px;
+}
+
+.button-62:hover {
+  box-shadow: 0 0 0.25rem rgba(0, 0, 0, 0.5),
+  -0.125rem -0.125rem 1rem rgba(239, 71, 101, 0.5),
+  0.125rem 0.125rem 1rem rgba(255, 154, 90, 0.5);
+}
+
+#downloadLink {
+  display: none;
+  margin-top: 10px;
+  text-align: center;
+}
+
+#downloadLink a {
+  text-decoration: none;
+  color: #007BFF;
+  font-weight: bold;
+}
+
+/* Move Questions button upward and left, without red box */
+#questionsButtonWrapper {
+  position: absolute;
+  top: 10px; /* Move higher */
+  left: 30px;
+  width: 320px;
+  height: 48px;
+  z-index: 10;
+  background: none;
+  border: none;
+}
+</style>
+</head>
+<body>
+
+<!-- Cleaner Questions Button, near top left, no red box -->
+<div id="questionsButtonWrapper">
+  <button class="button-62" id="questionsButton" style="width: 100%; height: 100%;">Questions</button>
+</div>
+
+<h1>PSIR Escalation Form</h1>
+
+<form action="/submit_and_download" method="POST">
+
+<label for="case_id">Case ID</label>
+<input id="case_id" name="case_id" type="text" required />
+
+<label for="company">Company & Customer Name</label>
+<input id="company" name="company" type="text" required />
+
+<label for="incident_date">Incident Date</label>
+<input id="incident_date" name="incident_date" type="date" required />
+
+<label for="address">Address</label>
+<input id="address" name="address" type="text" required />
+
+<label for="country">Country</label>
+<input id="country" name="country" type="text" required />
+
+<label for="email">Email</label>
+<input id="email" name="email" type="email" required />
+
+<label for="phone">Phone</label>
+<input id="phone" name="phone" type="text" required />
+
+<label for="product_name">Product Name</label>
+<input id="product_name" name="product_name" type="text" required />
+
+<label for="product_number">Product Number</label>
+<input id="product_number" name="product_number" type="text" required />
+
+<label for="serial_number">Serial Number</label>
+<input id="serial_number" name="serial_number" type="text" required />
+
+<label for="personal_injury">Personal Injury (Yes/No)</label>
+<input id="personal_injury" name="personal_injury" type="text" required />
+
+<label for="property_damage">Property Damage (Yes/No)</label>
+<input id="property_damage" name="property_damage" type="text" required />
+
+<label for="customer_statement">Customer Statement</label>
+<textarea id="customer_statement" name="customer_statement" required></textarea>
+
+<label for="product_setup">Description of Product Setup</label>
+<textarea id="product_setup" name="product_setup" required></textarea>
+
+<label for="product_environment">Description of Product Environment</label>
+<textarea id="product_environment" name="product_environment" required></textarea>
+
+<label for="weather">Weather at Time of Incident</label>
+<input id="weather" name="weather" type="text" required />
+
+<button class="button-62" type="submit">Download PSIR Template</button>
+</form>
+
+<div id="downloadLink">
+  <a href="#">Download Template</a>
+</div>
+
+<script>
+function showDownloadIfReady() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('done') === '1') {
+    document.getElementById('downloadLink').style.display = 'block';
+  }
+}
+showDownloadIfReady();
+
+document.getElementById('questionsButton').onclick = function() {
+  const questions = `1. Kindly confirm if there were any personal Injury that had occurred?
+2. Kindly confirm if there were any Property damage that had occurred?
+3. Please do give us a statement as to how the issue had occurred?
+4. Please do help us with a description of Product Setup.
+5. Please do help us with a description of Product Environment.
+6. Please do tell us what was the Weather at Time of Incident.`;
+  navigator.clipboard.writeText(questions);
+  alert('Questions copied to clipboard!');
+}
+</script>
+
+</body>
+</html>
